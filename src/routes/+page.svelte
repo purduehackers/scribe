@@ -41,15 +41,16 @@
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content="https://scribe.purduehackers.com/scribe.svg" />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta property="twitter:domain" content="scribe.purduehackers.com" />
+	<meta property="twitter:url" content={canonical} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content="https://scribe.purduehackers.com/scribe.svg" />
 </svelte:head>
 
 <div class="flex flex-col items-center outline-amber-400 outline-2 outline m-2 p-5 [&>*]:m-1">
 	<h1 class="font-bold text-6xl">SCRIBE</h1>
-	<p class="text-center">
-		Make isometric lettering and download it as an SVG. A tool by
-		<a class="underline" href="https://www.purduehackers.com/">Purdue Hackers</a>.
-	</p>
+	<p>A utility to generate isometric SVGs of arbitrary text.</p>
 	<div class="flex flex-col items-center">
 		<label for="contents" class="mb-3">Contents:</label>
 		<textarea id="contents" bind:value={contents} />

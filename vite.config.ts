@@ -1,10 +1,11 @@
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
+import { Plugin } from 'vite';
 import * as fs from 'fs';
 
 const base64Loader: Plugin = {
 	name: 'base64-loader',
-	transform(_, id) {
+	transform(_: any, id: string) {
 		const [path, query] = id.split('?');
 		if (query != 'base64') return null;
 
