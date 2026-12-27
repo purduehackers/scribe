@@ -1,7 +1,14 @@
 // place files you want to import through the `$lib` alias in this folder.
 import font from './Font.ttf?base64';
 import fontInverted from './FontInverted.ttf?base64';
-import { SVG, extend as SVGextend, Element as SVGElement } from '@svgdotjs/svg.js';
+import { SVG } from '@svgdotjs/svg.js';
+
+// SVG.js registers this method at runtime, but omits it from the bundled declarations.
+declare module '@svgdotjs/svg.js' {
+	interface Svg {
+		fontface(name: string, src: string): void;
+	}
+}
 
 export function generateSvg(
 	content: string,
