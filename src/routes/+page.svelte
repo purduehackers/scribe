@@ -3,6 +3,10 @@
 	import { generateSvg } from '$lib';
 	import { onMount } from 'svelte';
 	let data = '<p>EMPTY</p>';
+	const title = 'SCRIBE | Isometric SVG text generator by Purdue Hackers';
+	const description =
+		'Type letters, choose a color and download isometric text as an SVG. Adjust the font size, change the offset or invert the lettering.';
+	const canonical = 'https://scribe.purduehackers.com/';
 	let download: string | null = null;
 	let contents = 'Hi';
 	let fontSize = 70;
@@ -26,6 +30,23 @@
 		mount = true;
 	});
 </script>
+
+<svelte:head>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content="https://scribe.purduehackers.com/scribe.svg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta property="twitter:domain" content="scribe.purduehackers.com" />
+	<meta property="twitter:url" content={canonical} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content="https://scribe.purduehackers.com/scribe.svg" />
+</svelte:head>
 
 <div class="flex flex-col items-center outline-amber-400 outline-2 outline m-2 p-5 [&>*]:m-1">
 	<h1 class="font-bold text-6xl">SCRIBE</h1>
